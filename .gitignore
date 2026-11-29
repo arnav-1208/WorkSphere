@@ -1,0 +1,33 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.next/
+out/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+uploads/*
+!uploads/.gitkeep
+# Python environment and cache
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+
+# Database backups
+/database-backup/
+
+# Local backup archives
+/backups/
