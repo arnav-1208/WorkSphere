@@ -27,6 +27,7 @@ function passwordResetResponse(res: Response) {
   });
 }
 
+// LOGIN
 export async function login(req: Request, res: Response) {
   try {
     const { email, password, organizationSlug } = req.body;
@@ -58,7 +59,11 @@ export async function login(req: Request, res: Response) {
        WHERE LOWER(email) = LOWER($1)`,
       [email.trim()]
     );
-    console.log("LOGIN USER FOUND:", userResult.rows.length === 1);
+
+    console.log(
+      "LOGIN USER FOUND:",
+      userResult.rows.length === 1
+    );
 
     if (userResult.rows.length !== 1) {
       return res.status(401).json({
@@ -70,9 +75,13 @@ export async function login(req: Request, res: Response) {
     const user = userResult.rows[0];
 
     const passwordMatches = await bcrypt.compare(
-      console.log("LOGIN PASSWORD MATCH:", passwordMatches);
       password,
       user.password_hash
+    );
+
+    console.log(
+      "LOGIN PASSWORD MATCH:",
+      passwordMatches
     );
 
     if (!passwordMatches) {
@@ -275,7 +284,10 @@ export async function forgotPassword(
         `,
       });
     } catch (emailError) {
-      console.error("Password reset email delivery failed:", emailError);
+      console.error(
+        "Password reset email delivery failed:",
+        emailError
+      );
 
       await pool.query(
         `UPDATE password_reset_tokens
