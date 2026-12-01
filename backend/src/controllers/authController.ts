@@ -58,6 +58,7 @@ export async function login(req: Request, res: Response) {
        WHERE LOWER(email) = LOWER($1)`,
       [email.trim()]
     );
+    console.log("LOGIN USER FOUND:", userResult.rows.length === 1);
 
     if (userResult.rows.length !== 1) {
       return res.status(401).json({
@@ -69,6 +70,7 @@ export async function login(req: Request, res: Response) {
     const user = userResult.rows[0];
 
     const passwordMatches = await bcrypt.compare(
+      console.log("LOGIN PASSWORD MATCH:", passwordMatches);
       password,
       user.password_hash
     );
