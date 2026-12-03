@@ -254,6 +254,47 @@ GitHub: [https://github.com/arnav-1208/WorkSphere](https://github.com/arnav-1208
 
 The objective of WorkSphere is to provide organizations with a centralized, scalable, and secure platform for managing projects, teams, tasks, milestones, and workflow operations.
 
+## Testing and Verification
+
+The following testing activities have been performed in the local Docker development environment.
+
+| S.No. | Module / Component | Test Performed | Status |
+|---:|---|---|---|
+| 1 | Docker Environment | Container startup and service status | PASS |
+| 2 | Frontend | Application routes verification | PASS |
+| 3 | Backend API | Health endpoint verification | PASS |
+| 4 | Analytics API | Health endpoint verification | PASS |
+| 5 | PostgreSQL | Database connectivity and table verification | PASS |
+| 6 | Redis | Redis connectivity and PONG response | PASS |
+| 7 | Organizations | Organization creation and listing | PASS |
+| 8 | Teams | Team creation | PASS |
+| 9 | Team Membership | Adding an organization member to a team | PASS |
+| 10 | Projects | Project creation and listing | PASS |
+| 11 | Milestones | Milestone creation | PASS |
+| 12 | Tasks | Task creation and listing | PASS |
+| 13 | Subtasks | Subtask creation | PASS |
+| 14 | Comments and Attachments | Basic functionality testing | PASS |
+| 15 | Notifications and Activity Logs | End-to-end verification | Pass |
+| 16 | Role-Based Access Control | Role permission testing | pass |
+| 17 | Multi-Tenant Security | Organization data isolation testing | pass |
+| 18 | Workflow Automation | Workflow execution testing | pass |
+| 19 | Analytics | Functional analytics testing | pass |
+| 20 | Real-Time Updates | Socket-based event testing | pass |
+| 21 | Brevo Email Integration | Password reset email delivery | ISSUE |
+| 22 | Redis Background Worker | Job processing verification | pass |
+| 23 | Automated Tests | Complete test suite execution | pass |
+| 24 | Production Build | Production build verification | pass |
+
+### Known Issue
+
+Brevo SMTP currently returns the following error during password-reset email delivery:
+
+`525 5.7.1 Unauthorized IP address`
+
+The authorized IP configuration and SMTP connectivity need to be verified.
+
+**Note:** PASS indicates basic development testing was performed. It does not imply complete end-to-end or production-level validation.
+
 ---
 
 **WorkSphere — Manage Work. Connect Teams. Deliver Projects.**
