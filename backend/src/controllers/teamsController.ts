@@ -82,15 +82,16 @@ export async function getTeamById(req: Request, res: Response): Promise<void> {
          tm.membership_id,
          om.user_id,
          om.role,
-         u.name,
+         u.full_name AS name,
          u.email
        FROM team_members tm
        JOIN organization_memberships om
          ON om.id = tm.membership_id
         AND om.organization_id = tm.organization_id
        JOIN users u ON u.id = om.user_id
-       WHERE tm.team_id = $1 AND tm.organization_id = $2
-       ORDER BY u.name`,
+       WHERE tm.team_id = $1
+         AND tm.organization_id = $2
+       ORDER BY u.full_name`,
       [req.params.id, req.auth.organizationId]
     );
 
@@ -135,9 +136,7 @@ export async function createTeam(req: Request, res: Response): Promise<void> {
       entityType: "TEAM",
       entityId: team.id,
       action: "TEAM_CREATED",
-      details: {
-        name: team.name,
-      },
+      details: { name: team.name },
     });
 
     res.status(201).json({
@@ -259,9 +258,7 @@ export async function deleteTeam(req: Request, res: Response): Promise<void> {
       entityType: "TEAM",
       entityId: deletedTeam.id,
       action: "TEAM_DELETED",
-      details: {
-        name: deletedTeam.name,
-      },
+      details: { name: deletedTeam.name },
     });
 
     res.status(200).json({
@@ -338,9 +335,7 @@ export async function addTeamMember(req: Request, res: Response): Promise<void> 
       entityType: "TEAM",
       entityId: addedMember.team_id,
       action: "TEAM_MEMBER_ADDED",
-      details: {
-        membershipId: addedMember.membership_id,
-      },
+      details: { membershipId: addedMember.membership_id },
     });
 
     res.status(201).json({
@@ -414,9 +409,7 @@ export async function removeTeamMember(
       entityType: "TEAM",
       entityId: removedMember.team_id,
       action: "TEAM_MEMBER_REMOVED",
-      details: {
-        membershipId: removedMember.membership_id,
-      },
+      details: { membershipId: removedMember.membership_id },
     });
 
     res.status(200).json({

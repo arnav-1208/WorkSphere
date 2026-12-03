@@ -9,13 +9,17 @@ import {
   type UserRole,
 } from "@/lib/navigation";
 
-const validRoles: UserRole[] = [
-  "PLATFORM_ADMIN",
-  "ORG_OWNER",
-  "PROJECT_MANAGER",
-  "TEAM_MEMBER",
-  "AUDITOR",
-];
+const roleMapping: Record<string, UserRole> = {
+  OWNER: "ORG_OWNER",
+  ADMIN: "PLATFORM_ADMIN",
+  PROJECT_MANAGER: "PROJECT_MANAGER",
+  MEMBER: "TEAM_MEMBER",
+  AUDITOR: "AUDITOR",
+
+  PLATFORM_ADMIN: "PLATFORM_ADMIN",
+  ORG_OWNER: "ORG_OWNER",
+  TEAM_MEMBER: "TEAM_MEMBER",
+};
 
 export default function Sidebar() {
   const pathname = usePathname();
@@ -39,9 +43,11 @@ export default function Sidebar() {
       if (savedOrganization) {
         const organization = JSON.parse(savedOrganization);
 
-        if (validRoles.includes(organization.role)) {
-          setRole(organization.role);
-        }
+        const mappedRole = roleMapping[organization.role];
+
+        if (mappedRole) {
+          setRole(mappedRole);
+         }
       }
     } catch {
       setRole("TEAM_MEMBER");
