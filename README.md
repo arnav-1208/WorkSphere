@@ -201,7 +201,7 @@ docker compose down
 | Analytics Health | [http://localhost:8001/health](http://localhost:8001/health) |
 
 
-## 🌐 WorkSphere – Production Service URLs
+
 
 
 ## 🌐 WorkSphere – Production Service URLs
