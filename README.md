@@ -200,6 +200,23 @@ docker compose down
 | Analytics        | [http://localhost:8001](http://localhost:8001)               |
 | Analytics Health | [http://localhost:8001/health](http://localhost:8001/health) |
 
+
+## 🌐 WorkSphere – Production Service URLs
+
+
+## 🌐 WorkSphere – Production Service URLs
+
+| #   | Service Name                 | Production URL |
+|:---:|:-----------------------------|:---------------|
+| 1   | Frontend Application         | [Live Website](https://work-sphere-black.vercel.app) |
+| 2   | Backend REST API             | [Backend API](https://worksphere-iaem.onrender.com/api) |
+| 3   | Backend Health Check         | [Health Check](https://worksphere-iaem.onrender.com/health) |
+| 4   | Analytics Service            | [Analytics API](https://worksphere-analytics-aj11.onrender.com) |
+| 5   | Analytics Health Check       | [Health Check](https://worksphere-analytics-aj11.onrender.com/health) |
+| 6   | GitHub Repository            | [Source Code](https://github.com/arnav-1208/WorkSphere) |
+
+
+
 ## Testing and Verification
 
 The following basic checks have been performed in the local Docker environment:
